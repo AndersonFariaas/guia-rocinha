@@ -1,10 +1,10 @@
 // Conteúdo editável do site. Troque os textos e links de exemplo pelos dados reais.
 export const guia = {
-  nome: 'Lucas from Rio',
-  frase: 'A Rocinha contada por quem vive nela.',
+  nome: 'Rocinha Vidigal Tour',
+  frase: 'with DolarFromRio',
 
   // Caminho de uma foto em /public (ex.: '/guia.jpg'). Vazio = mostra as iniciais.
-  fotoGuia: '',
+  fotoGuia: '/fotos/dolar1.jpeg',
 
   sobre: [
     'Sou morador do Rio de Janeiro e faço passeios guiados para quem quer conhecer o Rio de perto, além dos cartões-postais.',
@@ -23,7 +23,10 @@ export const guia = {
    *
    * { src: '/fotos/mirante.webp', titulo: 'Vista do alto', lugar: 'Mirante', legenda: 'Entardecer com vista para a cidade.' },
    */
-  galeria: [],
+  galeria: [
+    { src: '/fotos/dolar2.jpeg', titulo: 'Escadaria colorida', lugar: 'Rio de Janeiro', legenda: 'Um dos cantos que fazem parte dos roteiros.' },
+    { src: '/fotos/dolar3.jpeg', titulo: 'Vista do alto', lugar: 'Rio de Janeiro', legenda: 'A comunidade vista de cima, com o mar ao fundo.' },
+  ],
 
   /*
    * Comentários exibidos no site. Os itens abaixo são EXEMPLOS: troque por depoimentos reais.

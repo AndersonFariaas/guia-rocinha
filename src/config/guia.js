@@ -18,6 +18,116 @@ export const guia = {
   ],
 
   /*
+   * Passeios exibidos em cards. Cada item abre um detalhe com trajeto, inclusões e fotos.
+   * preco: texto livre (ex.: 'R$ 150,00 por pessoa'). Enquanto estiver como 'Consulte valores', o site não mostra número.
+   * foto: capa do card (ex.: '/fotos/servicos/vidigal.jpeg'). Null = bloco de cor no lugar da foto.
+   * fotos: galeria do detalhe. Lista vazia = o detalhe mostra 'Fotos em breve'.
+   * Os trajetos são rascunhos: revise antes de publicar.
+   */
+  servicos: [
+    {
+      id: 'trilha-vidigal',
+      categoria: 'Trilha',
+      titulo: 'Trilha do Vidigal',
+      selo: 'Aventura',
+      duracao: 'aprox. 2 horas',
+      dificuldade: 'Moderada',
+      preco: 'Consulte valores',
+      descricao: 'Subida pela trilha do Vidigal com vista para a Rocinha, São Conrado e o mar.',
+      trajeto: [
+        'Encontro no ponto combinado, no Vidigal.',
+        'Subida pela trilha, com paradas para descanso e histórias da comunidade.',
+        'Chegada ao mirante, com tempo para fotos.',
+        'Descida pelo mesmo caminho.',
+      ],
+      inclui: ['Guia local durante todo o percurso', 'Tempo para fotos no mirante'],
+      recomendacoes: ['Tênis fechado', 'Água', 'Protetor solar'],
+      foto: null,
+      fotos: [],
+    },
+    {
+      id: 'cristo-redentor',
+      categoria: 'Passeio',
+      titulo: 'Cristo Redentor',
+      selo: 'Clássico',
+      duracao: 'aprox. 4 horas',
+      dificuldade: 'Fácil',
+      preco: 'Consulte valores',
+      descricao: 'Visita ao Cristo Redentor, no alto do Corcovado, com a vista panorâmica da cidade.',
+      trajeto: [
+        'Busca no hotel ou no ponto de encontro combinado.',
+        'Subida até o Parque Nacional da Tijuca.',
+        'Acesso ao Cristo Redentor, com tempo para fotos no alto.',
+        'Retorno ao ponto de encontro.',
+      ],
+      inclui: ['Guia local', 'Tempo para fotos no alto'],
+      recomendacoes: ['Roupa leve', 'Protetor solar', 'Documento com foto'],
+      foto: null,
+      fotos: [],
+    },
+    {
+      id: 'viagem-de-barco',
+      categoria: 'Barco',
+      titulo: 'Viagem de barco',
+      selo: 'Pelo mar',
+      duracao: 'aprox. 3 horas',
+      dificuldade: 'Fácil',
+      preco: 'Consulte valores',
+      descricao: 'Passeio pela Baía de Guanabara, com a cidade vista do mar.',
+      trajeto: [
+        'Embarque na marina combinada.',
+        'Navegação pela baía, com vista do Pão de Açúcar e do Cristo Redentor.',
+        'Parada para banho, se o tempo e o mar permitirem.',
+        'Desembarque no ponto de partida.',
+      ],
+      inclui: ['Guia local', 'Embarque e desembarque'],
+      recomendacoes: ['Protetor solar', 'Roupa de banho', 'Boné ou chapéu'],
+      foto: null,
+      fotos: [],
+    },
+    {
+      id: 'trilha-tijuca',
+      categoria: 'Trilha',
+      titulo: 'Floresta da Tijuca',
+      selo: 'Natureza',
+      duracao: 'aprox. 3 horas',
+      dificuldade: 'Moderada',
+      preco: 'Consulte valores',
+      descricao: 'Trilha pela Floresta da Tijuca, uma das maiores florestas urbanas do mundo, com cachoeira e mirante.',
+      trajeto: [
+        'Encontro na entrada do Parque Nacional da Tijuca.',
+        'Caminhada até a Cascatinha Taunay, trecho mais leve.',
+        'Subida até o trecho escolhido pelo grupo.',
+        'Retorno pelo mesmo caminho.',
+      ],
+      inclui: ['Guia local durante todo o percurso'],
+      recomendacoes: ['Tênis fechado', 'Água', 'Roupa leve'],
+      foto: null,
+      fotos: [],
+    },
+    {
+      id: 'pao-de-acucar',
+      categoria: 'Passeio',
+      titulo: 'Pão de Açúcar',
+      selo: 'Vista 360°',
+      duracao: 'aprox. 3 horas',
+      dificuldade: 'Fácil',
+      preco: 'Consulte valores',
+      descricao: 'Bondinho até o Morro da Urca e o Pão de Açúcar, com vista da baía e da Zona Sul.',
+      trajeto: [
+        'Encontro no ponto combinado.',
+        'Subida ao Morro da Urca de bondinho.',
+        'Chegada ao Pão de Açúcar, com tempo para fotos.',
+        'Retorno ao ponto de encontro.',
+      ],
+      inclui: ['Guia local', 'Tempo para fotos no mirante'],
+      recomendacoes: ['Roupa leve', 'Protetor solar'],
+      foto: null,
+      fotos: [],
+    },
+  ],
+
+  /*
    * Fotos da galeria. Coloque o arquivo em public/fotos/ (ex.: public/fotos/mirante.webp)
    * e adicione um item aqui. Use WebP com cerca de 1600 px de largura para ficar leve.
    *

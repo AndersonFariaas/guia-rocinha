@@ -5,6 +5,7 @@ import { linkWhatsapp } from '@/lib/utils'
 import { useRolagem } from '@/composables/useRolagem'
 
 const links = [
+  { href: '#passeios', rotulo: 'Passeios' },
   { href: '#sobre', rotulo: 'Sobre' },
   { href: '#lugares', rotulo: 'Lugares' },
   { href: '#depoimentos', rotulo: 'Depoimentos' },

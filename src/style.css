@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+/* Design tokens: cores da bandeira + dois neutros. Sem preto puro. */
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+
+  --color-verde: #009c3b;
+  --color-verde-escuro: #00702b; /* texto sobre fundo claro (contraste AA) */
+  --color-amarelo: #ffdf00; /* cor de ação: botões e blocos de destaque */
+  --color-azul: #002776;
+  --color-azul-tinta: #0b1d3a; /* texto principal e fundos escuros */
+  --color-papel: #f6f4ee; /* neutro claro */
+  --color-areia: #e9e4d6; /* neutro secundário */
+
+  --ease-visor: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-entrada: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  body {
+    @apply bg-papel font-sans text-azul-tinta antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-azul);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-bold tracking-[0.2em] text-verde-escuro uppercase;
+  }
+
+  .titulo-secao {
+    @apply mt-3 font-display text-5xl leading-[0.9] uppercase md:text-7xl;
+  }
+
+  /* Botão com "visor": uma cor sobe por baixo do texto no hover. */
+  .btn-cta {
+    @apply relative isolate inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden bg-amarelo px-7 py-3.5 font-display text-lg tracking-wide text-azul-tinta uppercase transition-colors duration-300;
+  }
+
+  .btn-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-azul-tinta);
+    translate: 0 101%;
+    transition: translate 0.35s var(--ease-visor);
+  }
+
+  @media (hover: hover) {
+    .btn-cta:hover {
+      color: var(--color-amarelo);
+    }
+
+    .btn-cta:hover::after {
+      translate: 0 0;
+    }
+  }
+
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center border-2 border-white px-7 py-3.5 font-display text-lg tracking-wide text-white uppercase transition-colors duration-300;
+  }
+
+  @media (hover: hover) {
+    .btn-ghost:hover {
+      @apply bg-white text-azul-tinta;
+    }
+  }
+
+  /* Moldura amarela que entra no card no hover (inspirada no y.co). Use com overflow-hidden. */
+  .moldura {
+    @apply relative isolate;
+  }
+
+  @media (hover: hover) {
+    .moldura::before,
+    .moldura::after {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      z-index: 2;
+      pointer-events: none;
+      transition: translate 0.3s var(--ease-visor);
+    }
+
+    .moldura::before {
+      border-top: 10px solid var(--color-amarelo);
+      border-left: 10px solid var(--color-amarelo);
+    }
+
+    .moldura::after {
+      border-right: 10px solid var(--color-amarelo);
+      border-bottom: 10px solid var(--color-amarelo);
+    }
+
+    .moldura:hover::before {
+      translate: 10px 10px;
+    }
+
+    .moldura:hover::after {
+      translate: -10px -10px;
+    }
+  }
+
+  /* Animações. Só usam transform e opacity, para não travar a página. */
+  @keyframes surgir {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes revelar-foto {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes flutuar {
+    to {
+      translate: 0 -16px;
+    }
+  }
+
+  /* Elemento revelado ao rolar (diretiva v-reveal). O atraso vem de --reveal-delay. */
+  .reveal {
+    opacity: 0;
+  }
+
+  .reveal.is-visible {
+    animation: surgir 0.9s var(--ease-entrada) var(--reveal-delay, 0ms) both;
+  }
+
+  /* Entrada do hero. O atraso vem de --atraso, definido no próprio elemento. */
+  .intro {
+    animation: surgir 0.9s var(--ease-entrada) var(--atraso, 0ms) both;
+  }
+
+  .intro-foto {
+    animation: revelar-foto 1.2s var(--ease-entrada) var(--atraso, 0ms) both;
+  }
+
+  .flutuar {
+    animation: flutuar 7s ease-in-out infinite alternate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+    }
+
+    .reveal.is-visible,
+    .intro,
+    .intro-foto,
+    .flutuar {
+      animation: none;
+    }
+  }
+}

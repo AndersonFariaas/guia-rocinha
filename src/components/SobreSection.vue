@@ -33,7 +33,7 @@ function numero(indice) {
           v-for="(destaque, indice) in guia.destaques"
           :key="destaque.titulo"
           v-reveal="indice * 120"
-          class="flex gap-5 p-6 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none"
+          class="flex gap-5 p-6 transition-transform duration-300 motion-safe:hover:-translate-y-1"
           :class="estiloDoBloco(indice)"
         >
           <span class="font-display text-5xl leading-none">{{ numero(indice) }}</span>

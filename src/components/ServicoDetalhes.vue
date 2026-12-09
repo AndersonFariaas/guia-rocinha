@@ -94,6 +94,17 @@ function fecharAoClicarNoFundo(evento) {
 
         <p class="mt-6 text-lg leading-relaxed font-medium text-azul-tinta/90">{{ servico.descricao }}</p>
 
+        <dl v-if="servico.horarios || servico.pontoEncontro" class="mt-6 grid gap-3 text-sm sm:grid-cols-2">
+          <div v-if="servico.horarios" class="bg-papel p-4">
+            <dt class="text-xs font-bold tracking-wider text-azul-tinta/60 uppercase">Horários</dt>
+            <dd class="mt-1 font-semibold">{{ servico.horarios }}</dd>
+          </div>
+          <div v-if="servico.pontoEncontro" class="bg-papel p-4">
+            <dt class="text-xs font-bold tracking-wider text-azul-tinta/60 uppercase">Ponto de encontro</dt>
+            <dd class="mt-1 font-semibold">{{ servico.pontoEncontro }}</dd>
+          </div>
+        </dl>
+
         <section class="mt-8" aria-labelledby="trajeto-servico">
           <h4 id="trajeto-servico" class="font-display text-2xl uppercase">Trajeto</h4>
           <ol class="mt-3 flex flex-col gap-3">
@@ -116,6 +127,15 @@ function fecharAoClicarNoFundo(evento) {
               </li>
             </ul>
           </div>
+          <div v-if="servico.naoInclui?.length">
+            <h4 class="font-display text-2xl uppercase">Não incluso</h4>
+            <ul class="mt-3 flex flex-col gap-2">
+              <li v-for="item in servico.naoInclui" :key="item" class="flex gap-2 font-medium">
+                <span aria-hidden="true" class="font-bold text-azul-tinta/60">✕</span>
+                <span>{{ item }}</span>
+              </li>
+            </ul>
+          </div>
           <div v-if="servico.recomendacoes?.length">
             <h4 class="font-display text-2xl uppercase">Leve</h4>
             <ul class="mt-3 flex flex-col gap-2">
@@ -130,7 +150,7 @@ function fecharAoClicarNoFundo(evento) {
         <section v-if="servico.fotos?.length" class="mt-8" aria-label="Fotos do passeio">
           <ul class="grid grid-cols-2 gap-3">
             <li v-for="foto in servico.fotos" :key="foto.src" class="aspect-[4/3] overflow-hidden bg-papel">
-              <img :src="foto.src" :alt="foto.alt" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+              <img :src="foto.src" :alt="foto.alt ?? servico.titulo" loading="lazy" decoding="async" class="h-full w-full object-cover" />
             </li>
           </ul>
         </section>

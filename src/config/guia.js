@@ -21,7 +21,9 @@ export const guia = {
    * Passeios exibidos em cards. Cada item abre um detalhe com trajeto, inclusões e fotos.
    * preco: texto livre (ex.: 'R$ 150,00 por pessoa'). Enquanto estiver como 'Consulte valores', o site não mostra número.
    * foto: capa do card (ex.: '/fotos/servicos/vidigal.jpeg'). Null = bloco de cor no lugar da foto.
-   * fotos: galeria do detalhe. Lista vazia = o detalhe mostra 'Fotos em breve'.
+   * fotos: galeria do detalhe. Cada item: { src, alt } (alt opcional; sem alt, usa o título do passeio).
+   *         Lista vazia = o detalhe mostra 'Fotos em breve'.
+   * horarios, pontoEncontro e naoInclui são opcionais: o detalhe só mostra quando preenchidos.
    * Os trajetos são rascunhos: revise antes de publicar.
    */
   servicos: [
@@ -30,17 +32,24 @@ export const guia = {
       categoria: 'Trilha',
       titulo: 'Trilha do Vidigal',
       selo: 'Aventura',
-      duracao: 'aprox. 2 horas',
+      duracao: '3 a 4 horas',
       dificuldade: 'Moderada',
       preco: 'Consulte valores',
-      descricao: 'Subida pela trilha do Vidigal com vista para a Rocinha, São Conrado e o mar.',
+      descricao: 'Começamos na entrada da comunidade, fazemos o check-in e subimos de moto até o topo da Rocinha.',
+      horarios: 'Às 9h ou 10h, ou às 14h. Outro horário pode ser combinado, com possível variação no preço.',
+      pontoEncontro: 'Metrô São Conrado – Saída A (local totalmente seguro)',
       trajeto: [
-        'Encontro no ponto combinado, no Vidigal.',
-        'Subida pela trilha, com paradas para descanso e histórias da comunidade.',
-        'Chegada ao mirante, com tempo para fotos.',
-        'Descida pelo mesmo caminho.',
+        'Check-in na entrada da comunidade e subida de moto até o topo da Rocinha.',
+        'Mirante do Laboriaux',
+        'Capoeira',
+        'Laje Bar',
+        'Centro de Artes Wark',
+        'Quadra de futsal',
+        'Primeira escola da Rocinha',
+        'Famosa "Curva em S"',
       ],
-      inclui: ['Guia local durante todo o percurso', 'Tempo para fotos no mirante'],
+      inclui: ['Transporte dentro da Favela', 'Entrada', 'Acesso à laje para fotos e vídeos', 'Guia local especializado'],
+      naoInclui: ['Comidas e bebidas', 'Gastos pessoais'],
       recomendacoes: ['Tênis fechado', 'Água', 'Protetor solar'],
       foto: null,
       fotos: [],

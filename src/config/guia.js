@@ -21,7 +21,8 @@ export const guia = {
    * Passeios exibidos em cards. Cada item abre um detalhe com trajeto, inclusões e fotos.
    * preco: texto livre (ex.: 'R$ 150,00 por pessoa'). Enquanto estiver como 'Consulte valores', o site não mostra número.
    * foto: capa do card (ex.: '/fotos/servicos/vidigal.jpeg'). Null = bloco de cor no lugar da foto.
-   * fotos: galeria do detalhe. Lista vazia = o detalhe mostra 'Fotos em breve'.
+   * fotos: galeria do detalhe. Cada item: { src, alt } (alt opcional; sem alt, usa o título do passeio).
+   *         Lista vazia = o detalhe mostra 'Fotos em breve'.
    * Os trajetos são rascunhos: revise antes de publicar.
    */
   servicos: [

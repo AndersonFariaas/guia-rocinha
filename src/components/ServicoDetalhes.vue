@@ -130,7 +130,7 @@ function fecharAoClicarNoFundo(evento) {
         <section v-if="servico.fotos?.length" class="mt-8" aria-label="Fotos do passeio">
           <ul class="grid grid-cols-2 gap-3">
             <li v-for="foto in servico.fotos" :key="foto.src" class="aspect-[4/3] overflow-hidden bg-papel">
-              <img :src="foto.src" :alt="foto.alt" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+              <img :src="foto.src" :alt="foto.alt ?? servico.titulo" loading="lazy" decoding="async" class="h-full w-full object-cover" />
             </li>
           </ul>
         </section>

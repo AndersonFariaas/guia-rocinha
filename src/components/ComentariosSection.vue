@@ -15,8 +15,10 @@ const mediaExibida = ref(0)
 const referenciaMedia = ref(null)
 const mediaFormatada = computed(() => mediaExibida.value.toFixed(1).replace('.', ','))
 
+// Limita a nota a 0–5 (inteiro): nota fora da faixa não pode quebrar a seção.
 function estrelas(nota) {
-  return '★'.repeat(nota) + '☆'.repeat(5 - nota)
+  const cheias = Math.min(5, Math.max(0, Math.round(nota)))
+  return '★'.repeat(cheias) + '☆'.repeat(5 - cheias)
 }
 
 onMounted(() => {
@@ -47,7 +49,7 @@ onMounted(() => {
           v-for="(comentario, indice) in comentarios"
           :key="indice"
           v-reveal="indice * 120"
-          class="flex flex-col border-t-8 border-verde bg-white p-6 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none"
+          class="flex flex-col border-t-8 border-verde bg-white p-6 transition-transform duration-300 motion-safe:hover:-translate-y-1"
         >
           <p class="text-lg tracking-wider text-verde" :aria-label="`Nota ${comentario.nota} de 5`">
             <span aria-hidden="true">{{ estrelas(comentario.nota) }}</span>

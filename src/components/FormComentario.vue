@@ -1,55 +1,60 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { linkWhatsapp } from '@/lib/utils'
+import { enviarComentario } from '@/services/comentarios'
 
 const LIMITE_NOME = 40
 const LIMITE_MENSAGEM = 400
 const MINIMO_MENSAGEM = 10
 const NOTAS = [1, 2, 3, 4, 5]
 
+const formulario = ref(null)
 const nome = ref('')
 const nota = ref(5)
 const mensagem = ref('')
-const enviado = ref(false)
+const status = ref('preenchendo') // 'preenchendo' | 'enviando' | 'enviado' | 'erro'
 
 const restantes = computed(() => LIMITE_MENSAGEM - mensagem.value.length)
+const enviando = computed(() => status.value === 'enviando')
 
-// Nada é publicado direto: o comentário vai para o WhatsApp do guia, que revisa antes de exibir.
-function enviar() {
-  const texto = [
-    'Novo comentário para o site:',
-    `Nome: ${nome.value.trim()}`,
-    `Nota: ${nota.value} de 5`,
-    `Comentário: ${mensagem.value.trim()}`,
-  ].join('\n')
+async function enviar() {
+  status.value = 'enviando'
 
-  window.open(linkWhatsapp(texto), '_blank', 'noopener')
-  enviado.value = true
+  try {
+    await enviarComentario({
+      nome: nome.value.trim(),
+      nota: nota.value,
+      mensagem: mensagem.value.trim(),
+    })
+    status.value = 'enviado'
+  } catch {
+    status.value = 'erro'
+  }
 }
 
 function novoComentario() {
+  formulario.value?.reset()
   nome.value = ''
   nota.value = 5
   mensagem.value = ''
-  enviado.value = false
+  status.value = 'preenchendo'
 }
 </script>
 
 <template>
   <div v-reveal="200" class="border-2 border-azul-tinta bg-white p-6 md:p-10">
-    <div v-if="enviado" role="status" class="flex flex-col items-start gap-4">
+    <div v-if="status === 'enviado'" role="status" class="flex flex-col items-start gap-4">
       <p class="font-display text-3xl uppercase">Obrigado pelo comentário!</p>
       <p class="font-medium text-azul-tinta/80">
-        A conversa abriu no WhatsApp. Envie a mensagem por lá para que o guia possa revisar e publicar.
+        Ele será publicado depois de revisado pelo guia.
       </p>
       <button type="button" class="btn-cta" @click="novoComentario">Escrever outro</button>
     </div>
 
-    <form v-else class="grid gap-6" @submit.prevent="enviar">
+    <form v-else ref="formulario" class="grid gap-6" @submit.prevent="enviar">
       <div>
         <h3 class="font-display text-3xl leading-tight uppercase">Deixe seu comentário</h3>
         <p class="mt-2 text-sm font-medium text-azul-tinta/75">
-          Seu texto vai para o WhatsApp do guia, que revisa antes de publicar.
+          Os comentários passam por revisão antes de aparecer aqui.
         </p>
       </div>
 
@@ -63,11 +68,12 @@ function novoComentario() {
             minlength="2"
             :maxlength="LIMITE_NOME"
             autocomplete="given-name"
+            :disabled="enviando"
             class="campo"
           />
         </label>
 
-        <fieldset class="grid gap-2">
+        <fieldset class="grid gap-2" :disabled="enviando">
           <legend class="text-xs font-bold tracking-wider uppercase">Sua nota</legend>
           <div class="flex gap-1">
             <label v-for="valor in NOTAS" :key="valor" class="cursor-pointer">
@@ -91,6 +97,7 @@ function novoComentario() {
           :minlength="MINIMO_MENSAGEM"
           :maxlength="LIMITE_MENSAGEM"
           rows="4"
+          :disabled="enviando"
           class="campo resize-y"
         />
         <span class="text-right text-xs font-semibold text-azul-tinta/60" aria-live="polite">
@@ -98,9 +105,15 @@ function novoComentario() {
         </span>
       </label>
 
+      <p v-if="status === 'erro'" role="alert" class="font-semibold text-red-700">
+        Não foi possível enviar agora. Tente novamente em instantes.
+      </p>
+
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-xs font-medium text-azul-tinta/60">Nada é salvo no site: a mensagem é aberta no seu WhatsApp.</p>
-        <button type="submit" class="btn-cta">Enviar pelo WhatsApp</button>
+        <p class="text-xs font-medium text-azul-tinta/60">Seu nome e comentário são guardados apenas para revisão.</p>
+        <button type="submit" class="btn-cta disabled:pointer-events-none disabled:opacity-60" :disabled="enviando">
+          {{ enviando ? 'Enviando…' : 'Enviar comentário' }}
+        </button>
       </div>
     </form>
   </div>

@@ -11,7 +11,6 @@
   --color-azul: #002776;
   --color-azul-tinta: #0b1d3a; /* texto principal e fundos escuros */
   --color-papel: #f6f4ee; /* neutro claro */
-  --color-areia: #e9e4d6; /* neutro secundário */
 
   --ease-visor: cubic-bezier(0.165, 0.84, 0.44, 1);
   --ease-entrada: cubic-bezier(0.16, 1, 0.3, 1);
@@ -54,6 +53,120 @@
 
   .titulo-secao {
     @apply mt-3 font-display text-5xl leading-[0.9] uppercase md:text-7xl;
+  }
+
+  /* Rótulo pequeno em caixas de informação (duração, horários, ponto de encontro). */
+  .rotulo {
+    @apply text-xs font-bold tracking-wider text-azul-tinta/60 uppercase;
+  }
+
+  /* Efeito 3D (diretiva v-tilt): inclina seguindo o ponteiro e acende um brilho sobre o elemento. */
+  .tilt {
+    position: relative;
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.5s var(--ease-visor);
+    will-change: transform;
+  }
+
+  .tilt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.3), transparent 60%);
+    opacity: var(--brilho, 0);
+    transition: opacity 0.4s var(--ease-visor);
+  }
+
+  /* Modal: entra com um leve deslize e o fundo escurece. */
+  dialog[open] {
+    animation: abrir-modal 0.45s var(--ease-entrada) both;
+  }
+
+  dialog::backdrop {
+    animation: escurecer-fundo 0.35s ease-out both;
+  }
+
+  @keyframes abrir-modal {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes escurecer-fundo {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Campo de formulário (input, textarea). */
+  .campo {
+    @apply w-full border-2 border-azul-tinta/20 bg-papel px-4 py-3 font-medium text-azul-tinta outline-none transition-colors duration-200 placeholder:text-azul-tinta/40 focus:border-azul-tinta focus:bg-white;
+  }
+
+  /* Mapa: isola o empilhamento do Leaflet para os painéis dele não passarem por cima do header. */
+  .mapa {
+    isolation: isolate;
+  }
+
+  /* Marcador próprio: pino amarelo com anel pulsante (sem pulsar com movimento reduzido). */
+  .marcador-mapa__pino {
+    @apply relative block size-6 rounded-full border-[3px] border-azul-tinta bg-amarelo shadow-[0_4px_14px_rgba(0,0,0,0.35)] transition-transform duration-300 ease-[--ease-visor] hover:scale-110;
+  }
+
+  .marcador-mapa__pino::after {
+    content: "";
+    @apply absolute inset-[-6px] rounded-full border-2 border-amarelo opacity-0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .marcador-mapa__pino::after {
+      animation: pulsar 2.4s var(--ease-visor) infinite;
+    }
+  }
+
+  @keyframes pulsar {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.9;
+    }
+
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  /* Conteúdo do popup do mapa. */
+  .mapa-popup {
+    @apply min-w-40 text-azul-tinta;
+  }
+
+  .mapa-popup__tipo {
+    @apply text-xs font-bold tracking-wider text-verde-escuro uppercase;
+  }
+
+  .mapa-popup__nome {
+    @apply mt-1 font-display text-xl leading-tight uppercase;
+  }
+
+  .mapa-popup__descricao {
+    @apply mt-1 text-sm font-medium text-azul-tinta/80;
+  }
+
+  /* Com um modal aberto, a página de trás não rola: o scroll fica só dentro do modal. */
+  body:has(dialog[open]) {
+    overflow: hidden;
   }
 
   /* Botão com "visor": uma cor sobe por baixo do texto no hover. */

@@ -166,13 +166,8 @@ export const guia = {
   ],
 
   /*
-   * Comentários exibidos no site. Os itens abaixo são EXEMPLOS: troque por depoimentos reais.
-   * nota: de 1 a 5. data: formato AAAA-MM-DD (opcional).
+   * Os comentários dos visitantes ficam no Supabase (tabela `comentarios`), não aqui.
    */
-  comentarios: [
-    { autor: 'Mariana', nota: 5, mensagem: 'Passeio incrível. Conheci a comunidade de um jeito que nunca imaginei.', data: '2026-01-11' },
-    { autor: 'Lucas', nota: 5, mensagem: 'Guia atencioso e cheio de histórias. Com certeza volto para outro roteiro.', data: '2026-01-10' },
-  ],
 
   whatsapp: {
     // Formato internacional, só dígitos: 55 (Brasil) + DDD + número.

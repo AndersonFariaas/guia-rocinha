@@ -148,6 +148,24 @@ export const guia = {
   ],
 
   /*
+   * Pontos do mapa. lat/lng em graus decimais (ex.: -22.9519, -43.2105; pegue no Google Maps com botão direito).
+   * Itens sem lat/lng não aparecem no mapa. Tipo: texto curto exibido no marcador.
+   */
+  mapa: {
+    centro: { lat: -22.9885, lng: -43.2482 },
+    zoom: 12,
+  },
+
+  pontos: [
+    { nome: 'Metrô São Conrado (Saída A)', tipo: 'Encontro', descricao: 'Ponto de encontro dos passeios da Rocinha.', lat: -22.9935, lng: -43.2537 },
+    { nome: 'Rocinha', tipo: 'Comunidade', descricao: 'Comunidade entre São Conrado e a Gávea, com vista para o mar.', lat: -22.9885, lng: -43.2482 },
+    { nome: 'Vidigal', tipo: 'Trilha', descricao: 'Subida pela trilha do Vidigal, com vista para a Rocinha e o mar.', lat: -22.9952, lng: -43.2409 },
+    { nome: 'Cascatinha Taunay', tipo: 'Natureza', descricao: 'Cachoeira na Floresta da Tijuca.', lat: -22.9585, lng: -43.2775 },
+    { nome: 'Cristo Redentor', tipo: 'Clássico', descricao: 'Vista panorâmica do alto do Corcovado.', lat: -22.9519, lng: -43.2105 },
+    { nome: 'Pão de Açúcar', tipo: 'Vista 360°', descricao: 'Bondinho até o Morro da Urca e o Pão de Açúcar.', lat: -22.9495, lng: -43.1562 },
+  ],
+
+  /*
    * Comentários exibidos no site. Os itens abaixo são EXEMPLOS: troque por depoimentos reais.
    * nota: de 1 a 5. data: formato AAAA-MM-DD (opcional).
    */

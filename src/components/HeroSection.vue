@@ -30,7 +30,7 @@ const iniciais = `${palavrasDoNome[0]?.[0] ?? ''}${palavrasDoNome.at(-1)?.[0] ??
 
       <div class="relative mx-auto w-full max-w-sm md:max-w-none">
         <div aria-hidden="true" class="intro absolute inset-0 translate-x-4 translate-y-4 bg-amarelo" style="--atraso: 480ms" />
-        <div class="intro-foto relative aspect-[4/5] overflow-hidden bg-azul" style="--atraso: 300ms">
+        <div v-tilt class="intro-foto relative aspect-[4/5] overflow-hidden bg-azul" style="--atraso: 300ms">
           <img
             v-if="guia.fotoGuia"
             :src="guia.fotoGuia"

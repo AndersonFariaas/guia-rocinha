@@ -20,7 +20,7 @@ const servicoAberto = ref(null)
 
       <ul v-if="servicos.length" class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <li v-for="(servico, indice) in servicos" :key="servico.id" v-reveal="indice * 90">
-          <article class="group flex h-full flex-col bg-white text-azul-tinta transition-transform duration-300 motion-safe:hover:-translate-y-1">
+          <article v-tilt class="group flex h-full flex-col bg-white text-azul-tinta transition-transform duration-300 motion-safe:hover:-translate-y-1">
             <div class="relative aspect-[4/3] overflow-hidden bg-azul">
               <img
                 v-if="servico.foto"

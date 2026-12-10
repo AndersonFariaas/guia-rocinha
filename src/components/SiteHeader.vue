@@ -8,6 +8,7 @@ const links = [
   { href: '#passeios', rotulo: 'Passeios' },
   { href: '#sobre', rotulo: 'Sobre' },
   { href: '#lugares', rotulo: 'Lugares' },
+  { href: '#mapa', rotulo: 'Mapa' },
   { href: '#depoimentos', rotulo: 'Depoimentos' },
   { href: '#contato', rotulo: 'Contato' },
 ]

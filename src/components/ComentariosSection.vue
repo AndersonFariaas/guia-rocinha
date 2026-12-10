@@ -2,12 +2,13 @@
 import { computed, onMounted, ref } from 'vue'
 import { guia } from '@/config/guia'
 import { aoAparecer, animarNumero } from '@/lib/animacao'
-import { formatarData } from '@/lib/utils'
+import { formatarData, notaValida } from '@/lib/utils'
+import FormComentario from '@/components/FormComentario.vue'
 
 const comentarios = guia.comentarios
 
 const mediaReal = comentarios.length
-  ? comentarios.reduce((total, c) => total + c.nota, 0) / comentarios.length
+  ? comentarios.reduce((total, comentario) => total + notaValida(comentario.nota), 0) / comentarios.length
   : 0
 
 // A média começa em zero e conta até o valor real quando a seção aparece.
@@ -15,9 +16,8 @@ const mediaExibida = ref(0)
 const referenciaMedia = ref(null)
 const mediaFormatada = computed(() => mediaExibida.value.toFixed(1).replace('.', ','))
 
-// Limita a nota a 0–5 (inteiro): nota fora da faixa não pode quebrar a seção.
 function estrelas(nota) {
-  const cheias = Math.min(5, Math.max(0, Math.round(nota)))
+  const cheias = notaValida(nota)
   return '★'.repeat(cheias) + '☆'.repeat(5 - cheias)
 }
 
@@ -51,7 +51,7 @@ onMounted(() => {
           v-reveal="indice * 120"
           class="flex flex-col border-t-8 border-verde bg-white p-6 transition-transform duration-300 motion-safe:hover:-translate-y-1"
         >
-          <p class="text-lg tracking-wider text-verde" :aria-label="`Nota ${comentario.nota} de 5`">
+          <p class="text-lg tracking-wider text-verde" :aria-label="`Nota ${notaValida(comentario.nota)} de 5`">
             <span aria-hidden="true">{{ estrelas(comentario.nota) }}</span>
           </p>
           <blockquote class="mt-3 flex-1 text-base leading-relaxed font-medium text-azul-tinta/90">
@@ -63,6 +63,8 @@ onMounted(() => {
           </footer>
         </li>
       </ul>
+
+      <FormComentario class="mt-14" />
     </div>
   </section>
 </template>

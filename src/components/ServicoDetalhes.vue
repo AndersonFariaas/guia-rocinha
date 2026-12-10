@@ -37,7 +37,7 @@ function fecharAoClicarNoFundo(evento) {
   <dialog
     ref="dialogo"
     aria-labelledby="titulo-servico"
-    class="m-auto max-h-[90dvh] w-[min(92vw,46rem)] overflow-y-auto bg-white p-0 text-azul-tinta backdrop:bg-azul-tinta/80"
+    class="m-auto max-h-[90dvh] w-[min(92vw,46rem)] overscroll-contain overflow-y-auto bg-white p-0 text-azul-tinta backdrop:bg-azul-tinta/80"
     @close="emit('fechar')"
     @click="fecharAoClicarNoFundo"
   >
@@ -79,11 +79,11 @@ function fecharAoClicarNoFundo(evento) {
 
         <dl class="mt-6 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
           <div class="bg-papel p-4">
-            <dt class="text-xs font-bold tracking-wider text-azul-tinta/60 uppercase">Duração</dt>
+            <dt class="rotulo">Duração</dt>
             <dd class="mt-1 font-semibold">{{ servico.duracao }}</dd>
           </div>
           <div class="bg-papel p-4">
-            <dt class="text-xs font-bold tracking-wider text-azul-tinta/60 uppercase">Dificuldade</dt>
+            <dt class="rotulo">Dificuldade</dt>
             <dd class="mt-1 font-semibold">{{ servico.dificuldade }}</dd>
           </div>
           <div class="col-span-2 bg-amarelo p-4 sm:col-span-1">
@@ -96,11 +96,11 @@ function fecharAoClicarNoFundo(evento) {
 
         <dl v-if="servico.horarios || servico.pontoEncontro" class="mt-6 grid gap-3 text-sm sm:grid-cols-2">
           <div v-if="servico.horarios" class="bg-papel p-4">
-            <dt class="text-xs font-bold tracking-wider text-azul-tinta/60 uppercase">Horários</dt>
+            <dt class="rotulo">Horários</dt>
             <dd class="mt-1 font-semibold">{{ servico.horarios }}</dd>
           </div>
           <div v-if="servico.pontoEncontro" class="bg-papel p-4">
-            <dt class="text-xs font-bold tracking-wider text-azul-tinta/60 uppercase">Ponto de encontro</dt>
+            <dt class="rotulo">Ponto de encontro</dt>
             <dd class="mt-1 font-semibold">{{ servico.pontoEncontro }}</dd>
           </div>
         </dl>
